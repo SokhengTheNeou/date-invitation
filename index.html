@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>For Jenny ♡</title>
+    <style>
+      @font-face {
+        font-family: Pen;
+        src: url(caveat.ttf);
+      }
+      @font-face {
+        font-family: Book;
+        src: url(cormorant-garamond.ttf);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #fff9f3;
+        color: #472d33;
+        text-align: center;
+        font:
+          1.3rem/1.55 Book,
+          Georgia,
+          serif;
+      }
+      button,
+      a {
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      button {
+        border: none;
+        background: none;
+        padding: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      #cover {
+        display: grid;
+        place-items: center;
+        position: fixed;
+        inset: 0;
+        background: #f4dcd3;
+        overflow: hidden;
+        width: 100%;
+        height: 100%;
+        isolation: isolate;
+      }
+      #cover:before {
+        content: '';
+        position: absolute;
+        inset: -5%;
+        background: url(letter.webp) center/cover;
+        filter: blur(44px);
+        opacity: 0.55;
+        z-index: -1;
+      }
+      body:has(#letter:not([open])) {
+        overflow: hidden;
+      }
+      #cover {
+        z-index: 5;
+        transition: opacity 0.86s 1.02s ease-in-out;
+      }
+      .scene {
+        width: min(120vw, 112svh);
+        aspect-ratio: 1;
+        position: absolute;
+        transition: transform 1.65s 0.18s cubic-bezier(0.45, 0, 0.25, 1);
+        transform: translateZ(0);
+      }
+      .photo,
+      .lid,
+      .inside {
+        position: absolute;
+        inset: 0;
+      }
+      .photo,
+      .lid:before {
+        background: url(letter.webp) center/100%;
+      }
+      .photo {
+        mask-image:
+          linear-gradient(90deg, transparent, #000 16% 83%, transparent),
+          linear-gradient(transparent, #000 14% 85%, transparent);
+        mask-composite: intersect;
+      }
+      .lid:before,
+      .lid:after,
+      .inside {
+        clip-path: polygon(
+          17.4% 29.4%,
+          81.6% 29.4%,
+          80% 34%,
+          56% 51%,
+          56% 55%,
+          53% 58.4%,
+          47% 58.4%,
+          43% 55%,
+          43% 51%,
+          19% 34%
+        );
+      }
+      .lid {
+        transform-origin: 50% 29.4%;
+        transition: transform 1.05s 0.06s cubic-bezier(0.44, 0, 0.23, 1);
+        transform: perspective(1500px) rotateX(0deg);
+      }
+      .lid {
+        transform-style: preserve-3d;
+      }
+      .lid:after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(#ffeada, #e1bcaa);
+        transform: rotateY(180deg);
+        backface-visibility: hidden;
+        clip-path: polygon(18.4% 29.4%, 82.6% 29.4%, 81% 34%, 50% 56%, 20% 34%);
+      }
+      .lid:before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        transform: rotateX(0deg);
+      }
+      .inside {
+        background: linear-gradient(#a47361 29%, #eac0a8 43%, #fbe6d4 56%);
+      }
+      .paper {
+        position: absolute;
+        inset: 30% 20% 38%;
+        background: linear-gradient(160deg, #fffdf8, #ffefe1);
+        box-shadow: 0 1px 10px #6442;
+        opacity: 0;
+        transform: translateY(15%) scale(0.95);
+        transition:
+          opacity 0.35s 0.52s,
+          transform 1.14s 0.5s cubic-bezier(0.26, 0.02, 0.25, 1);
+      }
+      .open {
+        opacity: 0;
+      }
+      .open .lid {
+        transform: perspective(1500px) rotateX(173deg);
+      }
+      .open .paper {
+        opacity: 1;
+        transform: translateY(-16%) scale(1.4);
+      }
+      .open .scene {
+        transform: translate3d(0, 24%, 0) scale(2.55);
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+        font-weight: 400;
+      }
+      .title,
+      .tap {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        transition: opacity 0.32s;
+      }
+      .title {
+        bottom: 75%;
+        font: clamp(4rem, 10svh, 7rem)/1 Pen;
+        transform: rotate(-5deg);
+        color: #512e36;
+      }
+      .tap {
+        top: 75%;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .tap i {
+        font: clamp(1.3rem, 3svh, 1.8rem) Book;
+      }
+      .tap b,
+      .label {
+        font:
+          500 0.78rem/1.6 Arial,
+          sans-serif;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+      .tap b {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        animation: breathe 2.5s infinite;
+      }
+      .open .title,
+      .open .tap {
+        opacity: 0;
+      }
+      @keyframes breathe {
+        50% {
+          transform: translateY(4px);
+        }
+      }
+      main {
+        overflow: clip;
+        background:
+          radial-gradient(ellipse 95% 17% at 12% 17%, #ffd8cf99, transparent),
+          radial-gradient(ellipse 95% 18% at 95% 33%, #fff4cbad, transparent),
+          radial-gradient(ellipse 90% 15% at 0% 49%, #f9a99888, transparent),
+          radial-gradient(ellipse 90% 17% at 90% 65%, #c5b3e399, transparent),
+          linear-gradient(
+            #fff5ea,
+            #fff6ee 10%,
+            #fbe6e5 22%,
+            #ffdfc8 37%,
+            #f9cecd 50%,
+            #e3c2cd 62%,
+            #b29dbd 73%,
+            #74668c 80%,
+            #383252 89%,
+            #14192f
+          );
+      }
+      article {
+        transition:
+          opacity 0.9s ease,
+          transform 1.05s cubic-bezier(0.2, 0.6, 0.3, 1);
+      }
+      main.enter article {
+        opacity: 0;
+        transform: translateY(18px) scale(0.965);
+      }
+      section,
+      footer {
+        padding: 12svh 7%;
+        display: grid;
+        justify-items: center;
+        align-content: center;
+        gap: 24px;
+      }
+      section:first-child {
+        min-height: 100svh;
+      }
+      article {
+        width: 100%;
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: left;
+      }
+
+      article p {
+        font-size: clamp(18px, 1.5vw, 24px);
+        line-height: 1.8;
+        margin: 1.2em 0;
+        text-wrap: pretty;
+      }
+
+      @media (max-width: 768px) {
+        article {
+          width: 100%;
+          max-width: 100%;
+        }
+
+        article p {
+          font-size: 19px;
+          line-height: 1.7;
+        }
+      }
+      h1,
+      .sign {
+        font: 3.6rem/1.15 Pen;
+        color: #853c50;
+      }
+      .sign {
+        font-size: 2.4rem;
+        text-align: right;
+      }
+      article p {
+        margin: 1.1em 0;
+      }
+      .label {
+        color: #883f54;
+      }
+      h2 {
+        font: clamp(3rem, 8vw, 5rem)/1.1 Book;
+      }
+      h3 {
+        font-size: 2rem;
+      }
+
+      .plan {
+        padding: 7svh 0 0;
+        gap: 0;
+      }
+      .plan h2 {
+        font-size: clamp(4.2rem, 9vw, 7rem);
+        letter-spacing: -0.04em;
+      }
+      .route {
+        position: relative;
+        width: min(100%, 1160px);
+        --axis: 50%;
+        margin-top: 6svh;
+      }
+      .rail {
+        position: absolute;
+        pointer-events: none;
+        top: 0;
+        bottom: 0;
+        left: var(--axis);
+        width: 2px;
+        background: #96385030;
+      }
+      .rail i {
+        display: block;
+        background: linear-gradient(#bc6378, #79384e);
+        height: 100%;
+        transform-origin: top;
+        transform: scaleY(var(--progress, 1));
+      }
+      .rail b {
+        position: absolute;
+        left: 50%;
+        top: calc(var(--progress, 1) * 100%);
+        transform: translate(-50%, -50%);
+        color: #993c56;
+        font: 24px Georgia;
+        text-shadow: 0 0 10px #fff;
+      }
+      .stop {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        position: relative;
+        min-height: clamp(390px, 57svh, 670px);
+      }
+      .stop:before {
+        content: '';
+        position: absolute;
+        left: calc(var(--axis) + 1px);
+        top: 50%;
+        transform: translate(-50%, -50%);
+        background: #fff3ea;
+        border: 2px solid #aa5369;
+        border-radius: 50%;
+        width: 11px;
+        height: 11px;
+        box-shadow: 0 0 0 6px #fff6ef55;
+        transition: 0.55s;
+      }
+      .stop.lit:before {
+        background: #9c3c59;
+        border-color: #fff7eb;
+        box-shadow:
+          0 0 0 6px #a3425d33,
+          0 0 22px #fff;
+      }
+      .shot {
+        width: 100%;
+        aspect-ratio: 2;
+        position: relative;
+        overflow: hidden;
+        mask-image: radial-gradient(
+          ellipse 51% 51%,
+          black 48%,
+          #000c 73%,
+          transparent 99%
+        );
+      }
+      .shot:before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: url(date.webp) center var(--pos) / 100% auto no-repeat;
+        transform: translateY(var(--drift, 0px)) scale(1.19);
+      }
+      .words {
+        padding: 0 11%;
+        text-align: left;
+      }
+      .stop:nth-child(odd) .shot {
+        grid-area: 1/2;
+      }
+      .stop:nth-child(odd) .words {
+        text-align: right;
+      }
+      time {
+        font: 2.05rem Pen;
+        color: #812c49;
+      }
+      h3 {
+        font-size: clamp(2rem, 4.4vw, 3.55rem);
+        line-height: 1.1;
+        margin: 8px 0 13px;
+        letter-spacing: -0.035em;
+      }
+      .stop a,
+      footer button {
+        display: inline-block;
+        text-underline-offset: 6px;
+        font-size: 1.15rem;
+        padding: 10px 0;
+      }
+      .stop .words > a {
+        margin-top: 14px;
+      }
+      .stop .shot,
+      .words {
+        transition:
+          opacity 0.9s ease,
+          transform 1.2s cubic-bezier(0.23, 0.67, 0.3, 1);
+      }
+      .wait .words,
+      .wait .shot {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+      .wait .shot {
+        transform: scale(0.92);
+      }
+      @media (max-width: 740px) {
+        .route {
+          --axis: 7vw;
+        }
+        .stop {
+          grid-template-columns: 1fr;
+          padding: 6svh 0 6svh 12vw;
+          gap: 6px;
+          min-height: 0;
+        }
+        .stop:nth-child(odd) .shot {
+          grid-area: auto;
+        }
+        .words,
+        .stop:nth-child(odd) .words {
+          padding: 0 5vw;
+          text-align: left;
+        }
+        .stop:before {
+          top: 50%;
+        }
+        .shot {
+          width: 100%;
+          aspect-ratio: 2;
+        }
+        time {
+          font-size: 1.8rem;
+        }
+      }
+      #keepsake {
+        padding: 10svh 5% 3svh;
+        color: #fffaf3;
+        gap: 26px;
+      }
+      #souvenir {
+        display: block;
+        width: min(88vw, 385px);
+        height: auto;
+        filter: drop-shadow(0 16px 23px #31132840);
+      }
+      #save {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 25px;
+        background: #55233b;
+        color: #fffaf4;
+        border: 1px solid #ffd6d6a6;
+        border-radius: 30px;
+        font: 1.18rem Book;
+      }
+      #save:disabled {
+        opacity: 0.65;
+      }
+      #keepsake small {
+        font: 1rem/1.5 Book;
+        max-width: 285px;
+      }
+      footer {
+        min-height: 110svh;
+        padding-top: 48svh;
+        color: #fff8ed;
+        position: relative;
+        overflow: hidden;
+      }
+      footer p {
+        max-width: 440px;
+      }
+      footer button {
+        text-decoration: underline;
+      }
+      footer span {
+        font: 2rem Pen;
+      }
+      .star {
+        position: absolute;
+        pointer-events: none;
+        background: white;
+        border-radius: 50%;
+        width: 2px;
+        height: 2px;
+      }
+      .plane {
+        position: absolute;
+        top: 30%;
+        left: -10%;
+        animation: fly 13s linear infinite;
+      }
+      @keyframes fly {
+        to {
+          left: 110%;
+          top: 18%;
+        }
+      }
+      @media (max-aspect-ratio: 4/5) {
+        .title {
+          bottom: 82%;
+        }
+        .tap {
+          top: 83%;
+        }
+        .photo {
+          mask-image: linear-gradient(transparent, #000 10% 90%, transparent);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      #music {
+        position: fixed;
+        right: 16px;
+        top: calc(14px + env(safe-area-inset-top));
+        z-index: 6;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        border-radius: 30px;
+        background: #fff8f1ed;
+        color: #743448;
+        border: 1px solid #a8647438;
+        box-shadow: 0 3px 16px #55223310;
+        font: 1rem Book;
+        padding: 8px 14px;
+        min-height: 44px;
+      }
+      #music svg {
+        width: 17px;
+        height: 17px;
+      }
+      #music[aria-pressed='true'] .slash {
+        display: none;
+      }
+
+      .movieActions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 10px 12px;
+        margin-top: 14px;
+      }
+      @media (max-width: 740px) {
+        .movieActions {
+          justify-content: flex-start;
+        }
+      }
+      .viewTicket,
+      .stop a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        text-decoration: none;
+        white-space: nowrap;
+        background: #75384a;
+        color: white;
+        font: 1.07rem Book;
+        padding: 12px 18px;
+        border-radius: 50px;
+      }
+      button.shot:focus-visible {
+        box-shadow: inset 0 0 0 5px #87394a;
+      }
+      body:has(dialog[open]) {
+        overflow: hidden;
+      }
+      dialog {
+        background: transparent;
+        border: none;
+        padding: 0;
+        overflow: visible;
+        max-width: 94vw;
+        max-height: 96dvh;
+      }
+      dialog[open] {
+        animation: pop 0.34s ease-out;
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: translateY(12px) scale(0.95);
+        }
+      }
+      dialog::backdrop {
+        background: #241526d9;
+        backdrop-filter: blur(8px);
+      }
+      dialog img {
+        display: block;
+        max-width: 92vw;
+        max-height: calc(95dvh - 62px);
+        width: auto;
+        height: auto;
+        margin: auto;
+        border-radius: 10px;
+      }
+      dialog button {
+        display: block;
+        color: white;
+        margin: 0 0 6px auto;
+        padding: 6px 12px;
+        min-height: 44px;
+        font: 1.15rem Book;
+      }
+      .list {
+        padding: 14svh 5% 3svh;
+        color: #442334;
+      }
+      .list h2 {
+        font-size: clamp(2.5rem, 6vw, 4.3rem);
+      }
+      .list label {
+        display: flex;
+        text-align: left;
+        align-items: center;
+        gap: 14px;
+        min-height: 52px;
+        padding: 8px 0;
+        line-height: 1.3;
+        cursor: pointer;
+      }
+      .list label + label {
+        border-top: 1px solid #78394933;
+      }
+      .list input {
+        accent-color: #843951;
+        width: 21px;
+        height: 21px;
+        flex: none;
+      }
+      .list p {
+        font: clamp(1.7rem, 4vw, 2.25rem) Pen;
+        transform: rotate(-3deg);
+      }
+      summary#cover {
+        color: inherit;
+        cursor: pointer;
+        list-style: none;
+        touch-action: manipulation;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      #letter[open] #cover:not(.open) {
+        display: none;
+      }
+      #letter:not([open]) #cover {
+        opacity: 1;
+        transition: none;
+      }
+    </style>
+  </head>
+  <body>
+    <details id="letter">
+      <summary id="cover" aria-label="Open Jenny’s letter">
+        <span class="scene"
+          ><span class="photo"></span><span class="inside"></span
+          ><span class="lid"></span><span class="paper"></span
+        ></span>
+        <span class="title">For Jenny</span
+        ><span class="tap"
+          ><i>A little something I made for you.</i
+          ><b
+            ><svg
+              width="21"
+              height="18"
+              viewBox="0 0 24 18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4">
+              <rect x="1" y="1" width="22" height="16" rx="2" />
+              <path d="M2 2L12 10L22 2" /></svg
+            >Tap to open</b
+          ></span
+        >
+      </summary>
+      <audio id="piano" preload="auto" src="piano.mp3" loop playsinline></audio>
+      <button
+        id="music"
+        hidden
+        aria-label="Background piano"
+        aria-pressed="false">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true">
+          <path d="M9 18V6l12-3v12M9 10l12-3" />
+          <ellipse cx="6" cy="18" rx="3" ry="2.5" />
+          <ellipse cx="18" cy="15" rx="3" ry="2.5" />
+          <path class="slash" d="M2 2l20 20" /></svg
+        ><span>Music off</span>
+      </button>
+      <main>
+        <section>
+          <article>
+            <h1 tabindex="-1">Dear Jenny,</h1>
+            <p>
+              First of all, thank you for making time for me and saying yes to
+              this little date. You probably have no idea how happy that made
+              me.
+            </p>
+            <p>
+              I know we haven't known each other for very long, but even in this
+              short time, I've noticed how kind, smart, and openhearted you are.
+              There's something about the way you are that makes me feel
+              comfortable around you.
+            </p>
+            <p>
+              And yes, you're a little introverted too, haha. But honestly, I
+              think that's one of the things that makes you uniquely you. And
+              somehow, I find that quite adorable. 🤭
+            </p>
+            <p>
+              I'm just an ordinary guy who might be a little nervous around you.
+              I can't promise you a perfect date, but I can promise that
+              everything I've planned comes from my heart.
+            </p>
+            <p>
+              So please, just be yourself. We can talk about anything, laugh at
+              silly things, or even enjoy a little silence together. I'll be
+              happy just having you there.
+            </p>
+            <p>
+              Before you leave for Singapore, I hope we can make a little memory
+              that brings a smile to your face whenever you think about it.
+            </p>
+            <p>
+              And if you're smiling while reading this, then I guess I've
+              already made a good start.
+            </p>
+            <div class="sign">Sokheng ♡</div>
+          </article>
+          <button class="label" id="scroll">Scroll to our date</button>
+        </section>
+        <section class="plan">
+          <h2>Our Date</h2>
+          <div class="route">
+            <div class="rail" aria-hidden="true"><i></i><b>♥</b></div>
+            <div class="stop">
+              <div class="shot" style="--pos: 0%"></div>
+              <div class="words">
+                <time datetime="15:00">3:00 PM</time>
+                <h3>I’ll pick you up</h3>
+                <p>I’ll text you when I’m outside.</p>
+              </div>
+            </div>
+            <div class="stop">
+              <button
+                class="shot showMovie"
+                aria-label="Open movie ticket photo"
+                aria-haspopup="dialog"
+                style="--pos: 50%"></button>
+              <div class="words">
+                <time datetime="16:00">4:00 PM</time>
+                <h3>A movie for two</h3>
+                <p>Prime Cineplex, Samai Square</p>
+                <div class="movieActions">
+                  <button class="viewTicket showMovie" aria-haspopup="dialog">
+                    View movie ticket</button
+                  ><a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href="https://www.google.com/maps/search/?api=1&query=Prime+Cineplex+Samai+Square+Phnom+Penh"
+                    >Find the cinema</a
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="stop">
+              <div class="shot" style="--pos: 100%"></div>
+              <div class="words">
+                <time datetime="19:00">7:00 PM</time>
+                <h3>Dinner together</h3>
+                <p>Kung Fu Kitchen, Fun Mall</p>
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://www.google.com/maps/search/?api=1&query=Kung+Fu+Kitchen+Fun+Mall+Phnom+Penh"
+                  >Find the restaurant</a
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="list">
+          <h2>Your little checklist</h2>
+          <div>
+            <label><input type="checkbox" checked />Your beautiful smile</label>
+            <label><input type="checkbox" checked />Your favorite outfit</label>
+
+            <label
+              ><input type="checkbox" checked />Some space in your camera
+              roll</label
+            >
+            <label
+              ><input type="checkbox" checked />Yourself, that’s the important
+              one.</label
+            >
+          </div>
+          <p>I’ll take care of the rest. ♡</p>
+        </section>
+        <section id="keepsake">
+          <img
+            id="souvenir"
+            width="1080"
+            height="1620"
+            alt="Our Date. A shy smile over popcorn at the cinema. Saturday, December 26th, 2026. 3 PM to 8 PM, maybe 9." />
+          <button id="save" disabled>
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true">
+              <path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5" /></svg
+            >Save our ticket
+          </button>
+          <small hidden
+            >On your phone, you can also press and hold the ticket to save
+            it.</small
+          >
+        </section>
+        <footer>
+          <div class="plane">✈</div>
+          <h2>Before you go…</h2>
+          <p>
+            I hope that one day in Singapore, something reminds you of our date
+            and you catch yourself smiling.
+          </p>
+          <span>See you soon, Jenny ♡</span>
+          <p>Don’t forget to drop your location in the chat, hehe 🤭</p>
+          <button id="again">Read my letter again</button>
+        </footer>
+      </main>
+    </details>
+    <dialog id="movie" aria-label="Movie ticket">
+      <button type="button" autofocus>Close ×</button>
+      <img
+        src="cinema.webp"
+        alt="Prime Cineplex Samai Square, Saturday 26 December 2026 at 4 PM. Hall 1, seats H12 and H11. 3D, PG, KH, EN. Runtime 2 hours 1 minute." />
+    </dialog>
+    <script src="invitation.js"></script>
+  </body>
+</html>
