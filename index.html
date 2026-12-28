@@ -5,6 +5,84 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>For Jenny ♡</title>
     <style>
+      .memories {
+        padding: 80px 20px;
+        text-align: center;
+        color: #fff7ee;
+      }
+
+      .memories h2 {
+        font-family: Pen, cursive;
+        font-size: clamp(42px, 6vw, 72px);
+      }
+
+      .memory-date {
+        font-size: 20px;
+        letter-spacing: 2px;
+      }
+
+      .photo-gallery {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 35px;
+        margin: 40px 0;
+        width: 100%;
+      }
+
+      .polaroid {
+        background: #fffaf3;
+        padding: 14px 14px 24px;
+        width: min(85%, 340px);
+        border-radius: 4px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        transition: transform 0.6s ease;
+      }
+
+      .polaroid:first-child {
+        transform: rotate(-5deg);
+      }
+
+      .polaroid:last-child {
+        transform: rotate(5deg);
+      }
+
+      .polaroid:hover {
+        transform: rotate(0deg) scale(1.05);
+      }
+
+      .polaroid img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 2px;
+      }
+
+      .polaroid p {
+        font-family: Pen, cursive;
+        font-size: 24px;
+        color: #74394a;
+        margin-top: 15px;
+      }
+
+      .memory-message {
+        font-family: Pen, cursive;
+        font-size: clamp(24px, 4vw, 36px);
+        max-width: 520px;
+        line-height: 1.5;
+      }
+
+      @media (max-width: 768px) {
+        .photo-gallery {
+          flex-direction: column;
+          gap: 40px;
+        }
+
+        .polaroid {
+          width: min(85%, 310px);
+        }
+      }
       @font-face {
         font-family: Pen;
         src: url(caveat.ttf);
@@ -808,11 +886,11 @@
               <div class="words">
                 <time datetime="19:00">7:00 PM</time>
                 <h3>Dinner together</h3>
-                <p>Kung Fu Kitchen, Fun Mall</p>
+                <p>MAUU TK, Toul Kork</p>
                 <a
                   target="_blank"
                   rel="noopener noreferrer"
-                  href="https://www.google.com/maps/search/?api=1&query=Kung+Fu+Kitchen+Fun+Mall+Phnom+Penh"
+                  href="https://www.google.com/maps/place/Mauu!+(Toul+Kork)/@11.5844851,104.8665052,14z/data=!4m10!1m2!2m1!1sMAUU+TK+Phnom+Penh!3m6!1s0x310951e4ba5ff623:0x74d78f3285438b56!8m2!3d11.5844851!4d104.8994642!15sChJNQVVVIFRLIFBobm9tIFBlbmhaFCISbWF1dSB0ayBwaG5vbSBwZW5okgEKcmVzdGF1cmFudJoBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQycGFORk51Um5GaE1FWnNWR3RLTTB4WFdsbFJWMVpGVGpKb1RFMXJSUkFC4AEA-gEECAAQHA!16s%2Fg%2F11njylx5q3?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
                   >Find the restaurant</a
                 >
               </div>
@@ -841,7 +919,7 @@
             id="souvenir"
             width="1080"
             height="1620"
-            alt="Our Date. A shy smile over popcorn at the cinema. Saturday, December 26th, 2026. 3 PM to 8 PM, maybe 9." />
+            alt="Our Date. A shy smile over popcorn at the cinema. Saturday, December 26th, 2026. 3 PM to 8 PM" />
           <button id="save" disabled>
             <svg
               width="19"
@@ -860,6 +938,28 @@
             >On your phone, you can also press and hold the ticket to save
             it.</small
           >
+        </section>
+        <section class="memories">
+          <h2>Our little memory</h2>
+
+          <p class="memory-date">December 26, 2026</p>
+
+          <div class="photo-gallery">
+            <div class="polaroid">
+              <img src="H_J1.PNG" alt="Sokheng and Jenny" />
+              <p>One beautiful afternoon.</p>
+            </div>
+
+            <div class="polaroid">
+              <img src="H-J2.PNG" alt="Our movie date" />
+              <p>A memory worth keeping. ♡</p>
+            </div>
+          </div>
+
+          <p class="memory-message">
+            From a little invitation I made for you to a little memory we made
+            together.
+          </p>
         </section>
         <footer>
           <div class="plane">✈</div>
