@@ -182,7 +182,7 @@
     c.lineTo(1038, 1260);
     c.stroke();
     line('Saturday, December 26th, 2026', 1396, '67px Book', '#492636');
-    line('3 PM to 8 PM, maybe 9', 1510, '68px Pen', wine);
+    line('3 PM to 8 PM', 1510, '68px Pen', wine);
     c.globalCompositeOperation = 'destination-out';
     for (const x of [0, 1080]) {
       c.beginPath();
